@@ -1,9 +1,7 @@
-
-
 {
   "id": "com.xppxo.plugin",
   "name": "X++ Language Support",
-  "version": "0.3.7",
+  "version": "0.3.8",
   "main": "main.js",
   "readme": "readme.md",
   "icon": "icon.png",
@@ -23,6 +21,15 @@
     "github": "xzsilent"
   },
   "files": [
-    "xpp-icon-ext.png"
-  ]
+    "xpp-icon-ext.png",
+    "runner/worker.js",
+    "runner/runtime.js",
+    "runner/console.css",
+    "lib/xpp.js",
+    "lib/xpp.wasm",
+    "changelogs.md",
+    "LICENSE"
+  ],
+  "minVersionCode": 970,
+  "changelogs": "changelogs.md"
 }

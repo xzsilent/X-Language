@@ -1,0 +1,49 @@
+/* X++ console: polos, gaya terminal */
+.xpp-console {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: #15161b;
+    color: #e6e8f0;
+    font-family: "Roboto Mono", monospace;
+    font-size: 13px;
+    line-height: 1.55;
+}
+.xpp-console-output {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 8px;
+}
+.xpp-console-row {
+    display: flex;
+    gap: 8px;
+}
+.xpp-console-marker {
+    flex: none;
+    width: 2.5ch;
+    color: #a78bfa;
+    user-select: none;
+}
+.xpp-console-message {
+    flex: 1;
+    min-width: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+.xpp-console-row.stdin { color: #6ee7b7; }
+.xpp-console-row.stdin .xpp-console-marker { color: #6ee7b7; }
+.xpp-console-row.stderr,
+.xpp-console-row.error,
+.xpp-console-row.stderr .xpp-console-marker,
+.xpp-console-row.error .xpp-console-marker { color: #ff7a90; }
+.xpp-console-output.no-wrap .xpp-console-message {
+    flex: none;
+    white-space: pre;
+    overflow-wrap: normal;
+}
+.xpp-console-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}

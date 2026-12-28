@@ -1,7 +1,8 @@
 
 # X++ Language Support
 
-**Version:** 0.3.7  
+**Plugin version:** 0.3.8  
+**X++ runtime:** 0.3.7  
 **Developer:** xzsilent 
 **Language Extension:** `.xo`
 
@@ -20,11 +21,14 @@ X++ Language Support brings X++ directly to Acode, allowing developers to write 
 - Inline input and output.
 - Core module support.
 
+### Compatibility
+Acode 1.12.0 (version code 970) or later, with a WebView supporting module workers and WebAssembly. The X++ compiler is bundled locally.
+
 ### Getting Started
 1. Install X++ Language Support in Acode.
 2. Create a new file with the `.xo` extension.
 3. Write your X++ program.
-4. Run the program using the X++ plugin.
+4. Open the .xo file and tap Acode’s Run button. Alternatively, open the command palette and select **X++: Run current file**.
 5. View the results in the dedicated X++ console.
 
 ### Entry Point
@@ -46,6 +50,24 @@ core _Xready {
 ```text
 Hello, X++!
 ```
+
+
+### Interactive smoke test
+Copy this complete program into a new `.xo` file, run it, type `Acode`, and press Enter.
+
+```xo
+@bring core <_Xready>;
+
+core _Xready {
+    launch >> {
+        vault name: string = inva < ("Your name: ");
+        execute > ("Hello, ", name);
+        return 0;
+    };
+};
+```
+
+Expected output: `Hello, Acode` after the input is submitted.
 
 #### 1. Core Modules
 Import core modules using `@bring`.
@@ -78,7 +100,7 @@ execute > ("Name: ", name);
 Use `inva <` to receive user input.
 
 ```xo
-vault nama: string = inva < ("Your name: ");
+vault name: string = inva < ("Your name: ");
 execute > ("Hello, ", name);
 ```
 
@@ -164,11 +186,14 @@ X++ Language Support menghadirkan X++ langsung ke Acode, memungkinkan pengembang
 - Input dan output langsung di console.
 - Dukungan modul inti.
 
+### Kompatibilitas
+Acode 1.12.0 (version code 970) atau lebih baru, dengan WebView yang mendukung module worker dan WebAssembly. Compiler X++ disertakan di plugin.
+
 ### Cara Penggunaan
 1. Instal X++ Language Support di Acode.
 2. Buat file baru dengan ekstensi `.xo`.
 3. Tulis program X++.
-4. Jalankan program menggunakan plugin X++.
+4. Buka file .xo dan tekan tombol Run di Acode. Alternatif: buka command palette lalu pilih **X++: Run current file**.
 5. Lihat hasilnya di console khusus X++.
 
 ### Entry Point
@@ -280,7 +305,7 @@ execute > ("Hasil: ", hasil);
 core _Xready {
     launch >> {
         execute > ("Selamat datang di X++!");
-        execute > ("Versi: 0.3.7");
+        execute > ("Versi runtime: 0.3.7");
         execute > ("Sistem X++: READY");
 
         return 0;
@@ -303,7 +328,5 @@ Sistem X++: READY
 **w/ ZyncXLabs**
 
 **X++ Programming Language v0.3.7**
-
----
 
 Copyright (C) 2026 xzsilent. Licensed under GPL-3.0-only, see LICENSE.
